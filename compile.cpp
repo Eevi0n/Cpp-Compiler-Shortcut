@@ -17,6 +17,9 @@ int main(){
         std::cin >> path;
     }
 
+    std::string old_path;
+    std::string new_path;
+
     char period_loc;
     for(int i = path.size() - 1; i >= 0; i--){
         char let = path.at(i);
@@ -27,6 +30,7 @@ int main(){
         }
         // gets the name of the file from the path
         if(let == '\\'){
+            new_path = path.substr(0, i + 1);
             exe_name = path.substr(i + 1, period_loc - i - 1);
             break;
         }
@@ -42,8 +46,10 @@ int main(){
 
     system(build_command.c_str());
     auto end = std::chrono::high_resolution_clock::now();
-    auto time_elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(end-start);
+    auto time_elapsed = std::chrono::duration_cast<std::chrono::seconds>(end-start);
     std::cout << "Compiling Complete!\nTime Elapsed: " << time_elapsed << "\nRunning!\n\n==============================================\n" << std::endl;
     system(run_command.c_str());
+    // moves it to the cpp script location
+    std::filesystem::rename(".\\" + exe_name + ".exe", new_path + exe_name + ".exe");
     return 0;
 }
